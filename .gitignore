@@ -1,0 +1,18 @@
+# environments
+.venv/
+venv/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# qledger runtime artifacts (never commit ledgers or bundles)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+bundle.json
