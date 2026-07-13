@@ -1,5 +1,9 @@
 # qledger
 
+[![CI](https://github.com/ebeirne/qledger/actions/workflows/ci.yml/badge.svg)](https://github.com/ebeirne/qledger/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Python ≥3.11](https://img.shields.io/badge/python-%E2%89%A53.11-blue.svg)](pyproject.toml)
+
 **The flight recorder for quantum jobs.**
 
 qledger is an auditable hybrid quantum job router: it routes OpenQASM 3 circuits
