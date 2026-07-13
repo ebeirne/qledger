@@ -1,12 +1,12 @@
-# qledger
+# qattest
 
-[![CI](https://github.com/ebeirne/qledger/actions/workflows/ci.yml/badge.svg)](https://github.com/ebeirne/qledger/actions/workflows/ci.yml)
+[![CI](https://github.com/ebeirne/qattest/actions/workflows/ci.yml/badge.svg)](https://github.com/ebeirne/qattest/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python ≥3.11](https://img.shields.io/badge/python-%E2%89%A53.11-blue.svg)](pyproject.toml)
 
 **The flight recorder for quantum jobs.**
 
-qledger is an auditable hybrid quantum job router: it routes OpenQASM 3 circuits
+qattest is an auditable hybrid quantum job router: it routes OpenQASM 3 circuits
 across heterogeneous backends (simulators today, QPUs tomorrow), and records every
 job — the canonical circuit, the device state at submission, the routing decision
 and its justification, and the result — in an **append-only, hash-chained audit
@@ -29,7 +29,7 @@ it — calibration drifts, queues shift, backends differ. As quantum spending mo
 "from hype to proof," buyers, funding agencies, and regulators increasingly ask
 the same question: **can you prove this job ran the way you say it did?**
 
-qledger's answer is a receipt, not a promise:
+qattest's answer is a receipt, not a promise:
 
 - **Content-addressed circuits** — canonical OpenQASM 3, hashed (`circuit_id`).
 - **Submission-time device snapshots** — captured for *every candidate* backend,
@@ -37,7 +37,7 @@ qledger's answer is a receipt, not a promise:
 - **Tamper-evident chain** — SHA-256 hash chain over SQLite; editing one recorded
   count is detected and pinned to the exact record.
 - **Independent verification** — [`verify_bundle.py`](verify_bundle.py) re-derives
-  every hash from first principles; no qledger imports, no database access.
+  every hash from first principles; no qattest imports, no database access.
   The format is specified in [SPEC.md](SPEC.md) so it can be re-implemented in
   any language.
 - **Corrections without mutations** — supersession records, never edits.
@@ -67,12 +67,12 @@ pip install -e ".[qrmi]"     # remote backends via QRMI — SIMULATORS ONLY in v
 Run a Bell circuit on Aer and produce a verifiable receipt:
 
 ```bash
-qledger --ledger run.db run examples/bell.qasm --candidates aer.qasm --policy explicit --seed 7
-qledger --ledger run.db verify                    # OK: 1 records, chain intact
-qledger --ledger run.db replay <record_id>        # REPLAY EXACT (bit-exact, seeded)
-qledger --ledger run.db evidence <record_id> -o bundle.json
+qattest --ledger run.db run examples/bell.qasm --candidates aer.qasm --policy explicit --seed 7
+qattest --ledger run.db verify                    # OK: 1 records, chain intact
+qattest --ledger run.db replay <record_id>        # REPLAY EXACT (bit-exact, seeded)
+qattest --ledger run.db evidence <record_id> -o bundle.json
 python verify_bundle.py bundle.json               # PASS VALID: ...
-qledger --ledger run.db log                       # list every recorded job
+qattest --ledger run.db log                       # list every recorded job
 ```
 
 ## Routing policies
@@ -98,19 +98,19 @@ human-readable justification.
 ## Project layout
 
 ```
-qledger/            core: hashing, models, canonical, ledger, router, evidence, cli
-qledger/adapters/   mock (2 variants), aer, ddsim (direct + QDMI), qrmi_remote
+qattest/            core: hashing, models, canonical, ledger, router, evidence, cli
+qattest/adapters/   mock (2 variants), aer, ddsim (direct + QDMI), qrmi_remote
 tests/              invariant-referencing test suite
 demo/demo.py        the full receipt, including live tamper detection
 verify_bundle.py    standalone stdlib-only verifier — hand this to your auditor
-SPEC.md             qledger.evidence/v1 bundle specification
+SPEC.md             qattest.evidence/v1 bundle specification
 ```
 
 ## Roadmap
 
 - **v0.2** — async submit/poll, Postgres ledger backend behind the same interface,
   chain-tip anchoring (RFC 3161 / transparency log).
-- **v0.3** — signed records (including post-quantum signatures), `qledger.evidence/v2`.
+- **v0.3** — signed records (including post-quantum signatures), `qattest.evidence/v2`.
 - **v1.0** — hardened QDMI/QRMI adapters for HPC-center deployment, multi-tenant
   ledger service.
 

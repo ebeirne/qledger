@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent evidence-bundle verifier. No dependencies, no qledger import.
+"""Independent evidence-bundle verifier. No dependencies, no qattest import.
 Re-derives every hash from the bundle contents. Exit 0 = valid, 1 = invalid."""
 import sys, json, hashlib
 
@@ -14,6 +14,10 @@ def h(o):
 
 def verify_bundle(path):
     b = json.load(open(path, encoding="utf-8"))
+
+    # 0. schema id is the contract (SPEC §6: reject unknown schemas)
+    if b.get("schema") != "qattest.evidence/v1":
+        return False, f"unknown schema {b.get('schema')!r}"
     rec = b["record"]
 
     # 1. circuit content-address matches the QASM shipped in the bundle

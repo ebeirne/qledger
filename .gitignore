@@ -10,7 +10,7 @@ dist/
 build/
 .pytest_cache/
 
-# qledger runtime artifacts (never commit ledgers or bundles)
+# qattest runtime artifacts (never commit ledgers or bundles)
 *.db
 *.db-journal
 *.db-wal

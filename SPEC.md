@@ -1,9 +1,9 @@
-# qledger Evidence Bundle Specification — `qledger.evidence/v1`
+# qattest Evidence Bundle Specification — `qattest.evidence/v1`
 
 Status: **Stable**. This document specifies the portable evidence format produced
-by qledger and the exact algorithm any independent party can use to verify one.
+by qattest and the exact algorithm any independent party can use to verify one.
 The reference verifier is [`verify_bundle.py`](verify_bundle.py) — ~50 lines of
-Python standard library, no qledger imports.
+Python standard library, no qattest imports.
 
 The design goal: **an auditor with this document and a SHA-256 implementation can
 re-verify a bundle in any programming language.**
@@ -47,7 +47,7 @@ A bundle is a single JSON document:
 
 ```json
 {
-  "schema": "qledger.evidence/v1",
+  "schema": "qattest.evidence/v1",
   "canonical_qasm": "<canonical OpenQASM 3 text>",
   "record": { ... AuditRecord ... }
 }
@@ -125,4 +125,4 @@ A single bundle proves integrity of one record (checks 1–4). Chain membership
 
 The `schema` field is the contract. Verifiers MUST reject unknown schema ids.
 Any change to canonical serialization, hash construction, or required fields is
-a new schema id (`qledger.evidence/v2`, ...). v1 bundles remain verifiable forever.
+a new schema id (`qattest.evidence/v2`, ...). v1 bundles remain verifiable forever.

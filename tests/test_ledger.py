@@ -1,6 +1,6 @@
 import os, json, sqlite3, tempfile
-from qledger.ledger import Ledger
-from qledger.hashing import hash_obj
+from qattest.ledger import Ledger
+from qattest.hashing import hash_obj
 
 
 def _mk(tmp):

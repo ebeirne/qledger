@@ -1,11 +1,11 @@
 # Security Policy
 
-qledger is an audit tool: its threat model IS its product. Take reports seriously
+qattest is an audit tool: its threat model IS its product. Take reports seriously
 and report responsibly.
 
 ## Reporting a vulnerability
 
-Email **ethan.g.beirne@gmail.com** with subject `[qledger security]`. Please include
+Email **ethan.g.beirne@gmail.com** with subject `[qattest security]`. Please include
 a reproduction. You will get an acknowledgment within 72 hours. Do not open public
 issues for integrity-affecting bugs before a fix ships.
 
@@ -23,7 +23,7 @@ issues for integrity-affecting bugs before a fix ships.
 
 ## Out of scope
 
-- Compromise of the host running qledger (the ledger detects tampering; it cannot
+- Compromise of the host running qattest (the ledger detects tampering; it cannot
   prevent a root attacker from rewriting the whole chain — external anchoring is
   on the roadmap for exactly this reason).
 - Denial of service against local SQLite files.

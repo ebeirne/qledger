@@ -1,4 +1,4 @@
-from qledger.canonical import canonicalize, circuit_meta
+from qattest.canonical import canonicalize, circuit_meta
 
 Q = "OPENQASM 3.0;\nqubit[2] q;\nh q[0];\ncx q[0], q[1];\n"
 

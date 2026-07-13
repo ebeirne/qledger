@@ -2,7 +2,7 @@ name: Release
 
 # Publishes to PyPI via trusted publishing when a GitHub release is published.
 # One-time setup on PyPI: Manage project -> Publishing -> add GitHub publisher
-#   owner: ebeirne, repo: qledger, workflow: release.yml, environment: pypi
+#   owner: ebeirne, repo: qattest, workflow: release.yml, environment: pypi
 
 on:
   release:

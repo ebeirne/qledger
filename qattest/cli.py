@@ -1,4 +1,4 @@
-"""qledger CLI:  run | verify | replay | evidence"""
+"""qattest CLI:  run | verify | replay | evidence"""
 from __future__ import annotations
 import argparse
 import json
@@ -11,7 +11,7 @@ from .router import route
 from .adapters.base import get_adapter
 from .evidence import export_bundle
 
-TOOL_VERSION = "qledger/0.1.0"
+TOOL_VERSION = "qattest/0.1.0"
 
 
 def _record_run(ledger: Ledger, qasm: str, shots: int, seed: int, policy: str,
@@ -103,9 +103,9 @@ def cmd_log(a):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="qledger")
+    p = argparse.ArgumentParser(prog="qattest")
     p.add_argument("--version", action="version", version=TOOL_VERSION)
-    p.add_argument("--ledger", default="qledger.db")
+    p.add_argument("--ledger", default="qattest.db")
     sub = p.add_subparsers(required=True)
 
     r = sub.add_parser("run", help="route + run + record a circuit")

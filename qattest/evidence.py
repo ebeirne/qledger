@@ -11,7 +11,7 @@ def export_bundle(ledger: Ledger, record_id: str, out_path: str) -> dict:
     if rec is None:
         raise KeyError(f"no record {record_id}")
     bundle = {
-        "schema": "qledger.evidence/v1",
+        "schema": "qattest.evidence/v1",
         "canonical_qasm": rec["circuit"]["canonical_qasm"],
         "record": rec,
     }

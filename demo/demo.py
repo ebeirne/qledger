@@ -2,12 +2,12 @@
 Swap candidates to ['mqt.ddsim','aer.qasm'] once those adapters are installed."""
 import json, os, sqlite3, subprocess, sys
 
-from qledger.ledger import Ledger
-from qledger.canonical import circuit_meta
-from qledger.hashing import hash_obj, canonical_json
-from qledger.router import route
-from qledger.adapters.base import get_adapter
-from qledger.evidence import export_bundle
+from qattest.ledger import Ledger
+from qattest.canonical import circuit_meta
+from qattest.hashing import hash_obj, canonical_json
+from qattest.router import route
+from qattest.adapters.base import get_adapter
+from qattest.evidence import export_bundle
 
 DB = "demo.db"
 if os.path.exists(DB):
@@ -30,7 +30,7 @@ def record_run(led, policy):
         result={"status": result.status, "counts": result.counts,
                 "result_hash": hash_obj(result.counts),
                 "backend_job_ref": result.backend_job_ref, "wall_ms": result.wall_ms},
-        actor="cli:e@localhost", tool_version="qledger/0.1.0",
+        actor="cli:e@localhost", tool_version="qattest/0.1.0",
     )
 
 
@@ -49,7 +49,7 @@ led.append(circuit={**meta, "shots": SHOTS, "seed": SEED},
            result={"status": resB.status, "counts": resB.counts,
                    "result_hash": hash_obj(resB.counts),
                    "backend_job_ref": resB.backend_job_ref, "wall_ms": resB.wall_ms},
-           actor="cli:e@localhost", tool_version="qledger/0.1.0")
+           actor="cli:e@localhost", tool_version="qattest/0.1.0")
 
 print("\nSTEP 2  verify the chain")
 print("  ", led.verify()[1])

@@ -1,4 +1,4 @@
-from qledger.hashing import canonical_json, hash_obj, GENESIS
+from qattest.hashing import canonical_json, hash_obj, GENESIS
 
 
 def test_canonical_json_key_order_invariant():

@@ -1,6 +1,6 @@
-# Contributing to qledger
+# Contributing to qattest
 
-Thanks for your interest. qledger's value is trust, so contributions are held to
+Thanks for your interest. qattest's value is trust, so contributions are held to
 a specific bar: **the audit core must stay small, dependency-free, and boring.**
 
 ## Ground rules
@@ -9,7 +9,7 @@ a specific bar: **the audit core must stay small, dependency-free, and boring.**
    Changes to canonical serialization are a new evidence-schema version, never an
    edit to v1 behavior.
 2. **Core stays stdlib-only.** Quantum libraries are optional extras behind
-   adapters. If your change makes `pip install qledger` pull a quantum SDK, it
+   adapters. If your change makes `pip install qattest` pull a quantum SDK, it
    will be rejected.
 3. **The ledger is append-only.** No API that UPDATEs or DELETEs records.
    Corrections are supersessions (invariant I4).
@@ -19,7 +19,7 @@ a specific bar: **the audit core must stay small, dependency-free, and boring.**
 ## Workflow
 
 ```bash
-git clone <repo> && cd qledger
+git clone <repo> && cd qattest
 python -m venv .venv && . .venv/bin/activate   # .venv\Scripts\activate on Windows
 pip install -e ".[dev]"
 pytest -q                 # all tests must pass

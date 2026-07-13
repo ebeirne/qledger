@@ -36,8 +36,8 @@ jobs:
       - run: pytest -q
       - name: run + verify a real circuit on Aer
         run: |
-          qledger --ledger ci.db run examples/bell.qasm --candidates aer.qasm --policy explicit --seed 7
-          qledger --ledger ci.db verify
+          qattest --ledger ci.db run examples/bell.qasm --candidates aer.qasm --policy explicit --seed 7
+          qattest --ledger ci.db verify
 
   package:
     name: build wheel
