@@ -26,9 +26,9 @@ qrmi  = ["qrmi>=0.4"]        # VERIFY exact version at github.com/qiskit-communi
 dev   = ["pytest>=8", "qiskit>=1.2", "qiskit-aer>=0.15", "qiskit-qasm3-import>=0.5"]
 
 [project.urls]
-Documentation = "https://github.com/ethanbeirne/qledger#readme"
-Source = "https://github.com/ethanbeirne/qledger"
-Changelog = "https://github.com/ethanbeirne/qledger/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/ebeirne/qledger#readme"
+Source = "https://github.com/ebeirne/qledger"
+Changelog = "https://github.com/ebeirne/qledger/blob/main/CHANGELOG.md"
 
 [project.scripts]
 qledger = "qledger.cli:main"
